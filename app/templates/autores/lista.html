@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block titulo %}Autores - Sistema de Biblioteca{% endblock %}
+
+{% block conteudo %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Autores</h1>
+    <a href="{{ url_for('autores.novo') }}" class="btn btn-primary">Novo Autor</a>
+</div>
+
+<form method="get" class="mb-3">
+    <div class="input-group">
+        <input type="text" name="busca" class="form-control" placeholder="Buscar por nome..." value="{{ busca }}">
+        <button class="btn btn-outline-secondary" type="submit">Buscar</button>
+        {% if busca %}
+        <a href="{{ url_for('autores.listar') }}" class="btn btn-outline-danger">Limpar</a>
+        {% endif %}
+    </div>
+</form>
+
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Biografia</th>
+            <th>Livros</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for autor in autores %}
+        <tr>
+            <td>{{ autor.nome }}</td>
+            <td>{{ autor.biografia[:100] + '...' if autor.biografia and autor.biografia|length > 100 else autor.biografia or '-' }}</td>
+            <td>{{ autor.livros|length }}</td>
+            <td>
+                <a href="{{ url_for('autores.editar', id=autor.id) }}" class="btn btn-sm btn-warning">Editar</a>
+                <form action="{{ url_for('autores.excluir', id=autor.id) }}" method="post" class="d-inline" onsubmit="return confirmarExclusao('autor')">
+                    <button type="submit" class="btn btn-sm btn-danger">Excluir</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="4" class="text-center">Nenhum autor encontrado.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

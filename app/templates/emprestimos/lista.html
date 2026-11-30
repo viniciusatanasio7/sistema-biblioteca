@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block titulo %}Empréstimos - Sistema de Biblioteca{% endblock %}
+
+{% block conteudo %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Empréstimos</h1>
+    <a href="{{ url_for('emprestimos.novo') }}" class="btn btn-primary">Novo Empréstimo</a>
+</div>
+
+<div class="mb-3">
+    <a href="{{ url_for('emprestimos.listar', filtro='ativos') }}" class="btn btn-sm {% if filtro == 'ativos' %}btn-primary{% else %}btn-outline-primary{% endif %}">Ativos</a>
+    <a href="{{ url_for('emprestimos.listar', filtro='devolvidos') }}" class="btn btn-sm {% if filtro == 'devolvidos' %}btn-primary{% else %}btn-outline-primary{% endif %}">Devolvidos</a>
+    <a href="{{ url_for('emprestimos.listar', filtro='todos') }}" class="btn btn-sm {% if filtro == 'todos' %}btn-primary{% else %}btn-outline-primary{% endif %}">Todos</a>
+</div>
+
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>Livro</th>
+            <th>Leitor</th>
+            <th>Data Empréstimo</th>
+            <th>Devolução Prevista</th>
+            <th>Data Devolução</th>
+            <th>Status</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for emp in emprestimos %}
+        <tr>
+            <td>{{ emp.livro.titulo }}</td>
+            <td>{{ emp.leitor.nome }}</td>
+            <td>{{ emp.data_emprestimo.strftime('%d/%m/%Y') }}</td>
+            <td>{{ emp.data_devolucao_prevista.strftime('%d/%m/%Y') }}</td>
+            <td>{{ emp.data_devolucao.strftime('%d/%m/%Y') if emp.data_devolucao else '-' }}</td>
+            <td>
+                {% if emp.esta_devolvido %}
+                    <span class="badge bg-success">Devolvido</span>
+                {% else %}
+                    <span class="badge bg-warning text-dark">Emprestado</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if not emp.esta_devolvido %}
+                <form action="{{ url_for('emprestimos.devolver', id=emp.id) }}" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-sm btn-success">Devolver</button>
+                </form>
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="7" class="text-center">Nenhum empréstimo encontrado.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

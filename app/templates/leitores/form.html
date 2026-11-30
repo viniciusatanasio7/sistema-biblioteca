@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block titulo %}{% if leitor %}Editar Leitor{% else %}Novo Leitor{% endif %} - Sistema de Biblioteca{% endblock %}
+
+{% block conteudo %}
+<h1>{% if leitor %}Editar Leitor{% else %}Novo Leitor{% endif %}</h1>
+
+<form method="post">
+    <div class="mb-3">
+        <label for="nome" class="form-label">Nome *</label>
+        <input type="text" class="form-control" id="nome" name="nome" value="{{ leitor.nome if leitor else '' }}" required>
+    </div>
+    
+    <div class="mb-3">
+        <label for="email" class="form-label">E-mail</label>
+        <input type="email" class="form-control" id="email" name="email" value="{{ leitor.email if leitor else '' }}">
+    </div>
+    
+    <div class="mb-3">
+        <label for="telefone" class="form-label">Telefone</label>
+        <input type="text" class="form-control" id="telefone" name="telefone" value="{{ leitor.telefone if leitor else '' }}">
+    </div>
+    
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    <a href="{{ url_for('leitores.listar') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

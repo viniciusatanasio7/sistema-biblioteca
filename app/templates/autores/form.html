@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block titulo %}{% if autor %}Editar Autor{% else %}Novo Autor{% endif %} - Sistema de Biblioteca{% endblock %}
+
+{% block conteudo %}
+<h1>{% if autor %}Editar Autor{% else %}Novo Autor{% endif %}</h1>
+
+<form method="post">
+    <div class="mb-3">
+        <label for="nome" class="form-label">Nome *</label>
+        <input type="text" class="form-control" id="nome" name="nome" value="{{ autor.nome if autor else '' }}" required>
+    </div>
+    
+    <div class="mb-3">
+        <label for="biografia" class="form-label">Biografia</label>
+        <textarea class="form-control" id="biografia" name="biografia" rows="4">{{ autor.biografia if autor else '' }}</textarea>
+    </div>
+    
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    <a href="{{ url_for('autores.listar') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}
