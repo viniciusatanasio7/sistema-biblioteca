@@ -38,13 +38,9 @@ Entre na pasta do projeto:
 
 cd sistema-biblioteca
 
-Crie o ambiente virtual:
+Crie e ative o ambiente virtual:
 
-py -m venv venv
-
-Ative o ambiente virtual:
-
-Usando Windows: venv\Scripts\activate
+Usando Windows: Crie o ambiente virtual com o comando "py -m venv venv", depois ative com o comando "venv\Scripts\activate"
 
 Usando Linux/macOS: Crie o ambiente virtual com o comando "python3 -m venv venv", depois ative com o comando "source venv/bin/activate"
 
