@@ -44,19 +44,9 @@ py -m venv venv
 
 Ative o ambiente virtual:
 
-Windows:
+Usando Windows: venv\Scripts\activate
 
-venv\Scripts\activate
-
-Linux/macOS:
-
-Crie o ambiente virtual:
-
-python3 -m venv venv
-
-Ative o ambiente virtual:
-
-source venv/bin/activate
+Usando Linux/macOS: Crie o ambiente virtual com o comando "python3 -m venv venv", depois ative com o comando "source venv/bin/activate"
 
 Instale as dependências:
 
