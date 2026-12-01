@@ -33,18 +33,29 @@ HTML, CSS e JavaScript
 Clone o repositório:
 
 git clone https://github.com/viniciusatanasio7/sistema-biblioteca.git
+
+Entre na pasta do projeto:
+
 cd sistema-biblioteca
 
-Crie e ative o ambiente virtual:
-
-Windows
+Crie o ambiente virtual:
 
 py -m venv venv
+
+Ative o ambiente virtual:
+
+Windows:
+
 venv\Scripts\activate
 
-Linux/macOS
+Linux/macOS:
+
+Crie o ambiente virtual:
 
 python3 -m venv venv
+
+Ative o ambiente virtual:
+
 source venv/bin/activate
 
 Instale as dependências:
