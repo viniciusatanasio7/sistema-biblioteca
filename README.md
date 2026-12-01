@@ -2,7 +2,7 @@ Sistema de Gerenciamento de Biblioteca
 
 Sistema web simples para gerenciamento de uma biblioteca, desenvolvido com Flask e SQLite. Projeto criado para compor portfólio de desenvolvedor Python júnior.
 
--- Funcionalidades --
+---------- Funcionalidades ----------
 
 Cadastro, edição, exclusão e busca de livros, autores, categorias e leitores.
 
@@ -14,7 +14,7 @@ Histórico de empréstimos.
 
 Painel inicial com resumo das informações.
 
--- Tecnologias --
+---------- Tecnologias ----------
 
 Python 3
 
@@ -28,7 +28,7 @@ Bootstrap 5
 
 HTML, CSS e JavaScript
 
--- Como rodar --
+---------- Como rodar ----------
 
 Clone o repositório:
 
@@ -61,7 +61,7 @@ http://localhost:5000
 
 O banco de dados é criado automaticamente na primeira execução.
 
--- Como testar --
+---------- Como testar ----------
 
 Cadastre algumas categorias e autores.
 
