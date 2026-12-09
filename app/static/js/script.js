@@ -7,7 +7,6 @@ document.addEventListener('DOMContentLoaded', function() {
     if (inputData) {
         const hoje = new Date().toISOString().split('T')[0];
         inputData.min = hoje;
-        // Sugere 7 dias a partir de hoje
         const dataSugerida = new Date();
         dataSugerida.setDate(dataSugerida.getDate() + 7);
         inputData.value = dataSugerida.toISOString().split('T')[0];
