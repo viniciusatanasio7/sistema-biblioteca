@@ -3,45 +3,22 @@
 {% block titulo %}Início - Sistema de Biblioteca{% endblock %}
 
 {% block conteudo %}
-<h1 class="mb-4">Painel da Biblioteca</h1>
+<h1 class="mb-3">Bem-vindo ao Sistema de Biblioteca!</h1>
 
-<div class="row">
-    <div class="col-md-3 mb-3">
-        <div class="card">
-            <div class="card-body">
-                <h5 class="card-title">Livros</h5>
-                <p class="card-text display-6">{{ total_livros }}</p>
-                <a href="{{ url_for('livros.listar') }}" class="btn btn-outline-primary btn-sm">Ver livros</a>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-3 mb-3">
-        <div class="card">
-            <div class="card-body">
-                <h5 class="card-title">Autores</h5>
-                <p class="card-text display-6">{{ total_autores }}</p>
-                <a href="{{ url_for('autores.listar') }}" class="btn btn-outline-primary btn-sm">Ver autores</a>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-3 mb-3">
-        <div class="card">
-            <div class="card-body">
-                <h5 class="card-title">Leitores</h5>
-                <p class="card-text display-6">{{ total_leitores }}</p>
-                <a href="{{ url_for('leitores.listar') }}" class="btn btn-outline-primary btn-sm">Ver leitores</a>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-3 mb-3">
-        <div class="card">
-            <div class="card-body">
-                <h5 class="card-title">Empréstimos Ativos</h5>
-                <p class="card-text display-6">{{ emprestimos_ativos }}</p>
-                <a href="{{ url_for('emprestimos.listar') }}" class="btn btn-outline-primary btn-sm">Ver empréstimos</a>
-            </div>
-        </div>
-    </div>
-</div>
+<p class="lead mb-4">
+    Gerencie sua biblioteca de forma simples, organizada e eficiente. Centralize as informações de livros, autores, categorias, leitores e empréstimos em um só lugar, acompanhando a disponibilidade e o histórico de forma prática.
+</p>
 
+<h5 class="mb-3">Como utilizar o sistema:</h5>
+
+<ul class="mb-4">
+    <li><strong>Livros:</strong> Cadastre e consulte os livros, controlando quantidade total e disponível.</li>
+    <li><strong>Autores:</strong> Registre os autores dos livros para manter o acervo organizado.</li>
+    <li><strong>Categorias:</strong> Organize os livros por categorias (Romance, Técnico, Infantil etc.).</li>
+    <li><strong>Leitores:</strong> Cadastre os leitores que utilizam a biblioteca.</li>
+    <li><strong>Empréstimos:</strong> Registre empréstimos e devoluções, com controle automático de disponibilidade.</li>
+    <li><strong>Dashboard:</strong> Visualize um resumo geral do sistema, com indicadores e informações recentes.</li>
+</ul>
+
+<p>Utilize o menu superior para navegar pelas funcionalidades e gerenciar sua biblioteca.</p>
 {% endblock %}
