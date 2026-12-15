@@ -21,7 +21,7 @@
         <input type="text" class="form-control" id="telefone" name="telefone" value="{{ leitor.telefone if leitor else '' }}">
     </div>
     
-    <button type="submit" class="btn btn-primary">Salvar</button>
+    <button type="submit" class="btn btn-success">Salvar</button>
     <a href="{{ url_for('leitores.listar') }}" class="btn btn-secondary">Cancelar</a>
 </form>
 {% endblock %}

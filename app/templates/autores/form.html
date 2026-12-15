@@ -16,7 +16,7 @@
         <textarea class="form-control" id="biografia" name="biografia" rows="4">{{ autor.biografia if autor else '' }}</textarea>
     </div>
     
-    <button type="submit" class="btn btn-primary">Salvar</button>
+    <button type="submit" class="btn btn-success">Salvar</button>
     <a href="{{ url_for('autores.listar') }}" class="btn btn-secondary">Cancelar</a>
 </form>
 {% endblock %}
