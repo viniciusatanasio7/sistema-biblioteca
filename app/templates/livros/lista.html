@@ -40,7 +40,7 @@
             <td>{{ livro.ano_publicacao or '-' }}</td>
             <td>{{ livro.quantidade_disponivel }}/{{ livro.quantidade_total }}</td>
             <td>
-                <a href="{{ url_for('livros.editar', id=livro.id) }}" class="btn btn-sm btn-warning">Editar</a>
+                <a href="{{ url_for('livros.editar', id=livro.id) }}" class="btn btn-sm btn-success">Editar</a>
                 <form action="{{ url_for('livros.excluir', id=livro.id) }}" method="post" class="d-inline" onsubmit="return confirmarExclusao('livro')">
                     <button type="submit" class="btn btn-sm btn-danger">Excluir</button>
                 </form>

@@ -36,7 +36,7 @@
             <td>{{ leitor.telefone or '-' }}</td>
             <td>{{ leitor.emprestimos|selectattr('esta_devolvido', 'equalto', false)|list|length }}</td>
             <td>
-                <a href="{{ url_for('leitores.editar', id=leitor.id) }}" class="btn btn-sm btn-warning">Editar</a>
+                <a href="{{ url_for('leitores.editar', id=leitor.id) }}" class="btn btn-sm btn-success">Editar</a>
                 <form action="{{ url_for('leitores.excluir', id=leitor.id) }}" method="post" class="d-inline" onsubmit="return confirmarExclusao('leitor')">
                     <button type="submit" class="btn btn-sm btn-danger">Excluir</button>
                 </form>
