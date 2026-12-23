@@ -15,7 +15,16 @@ body {
 }
 
 .navbar {
-    background: linear-gradient(to bottom, #7a9861, #58773c) !important;
+    background-color: #198754 !important;
+}
+
+.navbar .nav-link,
+.navbar .navbar-brand {
+    color: #ffffff !important;
+}
+
+.navbar .nav-link:hover {
+    color: #d1e7dd !important;
 }
 
 .btn-sm {
