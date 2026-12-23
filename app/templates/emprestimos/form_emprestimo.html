@@ -7,7 +7,7 @@
 
 <form method="post">
     <div class="mb-3">
-        <label for="livro_id" class="form-label">Livro *</label>
+        <label for="livro_id" class="form-label">Livro:</label>
         <select class="form-select" id="livro_id" name="livro_id" required>
             <option value="">Selecione um livro disponível</option>
             {% for livro in livros %}
@@ -17,7 +17,7 @@
     </div>
     
     <div class="mb-3">
-        <label for="leitor_id" class="form-label">Leitor *</label>
+        <label for="leitor_id" class="form-label">Leitor:</label>
         <select class="form-select" id="leitor_id" name="leitor_id" required>
             <option value="">Selecione um leitor</option>
             {% for leitor in leitores %}
@@ -27,7 +27,7 @@
     </div>
     
     <div class="mb-3">
-        <label for="data_devolucao_prevista" class="form-label">Data de Devolução Prevista *</label>
+        <label for="data_devolucao_prevista" class="form-label">Data de Devolução Prevista:</label>
         <input type="date" class="form-control" id="data_devolucao_prevista" name="data_devolucao_prevista" required>
     </div>
     

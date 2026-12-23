@@ -7,12 +7,12 @@
 
 <form method="post">
     <div class="mb-3">
-        <label for="nome" class="form-label">Nome *</label>
+        <label for="nome" class="form-label">Nome:</label>
         <input type="text" class="form-control" id="nome" name="nome" value="{{ autor.nome if autor else '' }}" required>
     </div>
     
     <div class="mb-3">
-        <label for="biografia" class="form-label">Biografia</label>
+        <label for="biografia" class="form-label">Biografia:</label>
         <textarea class="form-control" id="biografia" name="biografia" rows="4">{{ autor.biografia if autor else '' }}</textarea>
     </div>
     
