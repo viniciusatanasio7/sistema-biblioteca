@@ -69,8 +69,3 @@ def devolver(id):
     db.session.commit()
     flash('Devolução registrada com sucesso!', 'success')
     return redirect(url_for('emprestimos.listar'))
-
-@emprestimos_bp.route('/historico')
-def historico():
-    emprestimos = Emprestimo.query.order_by(Emprestimo.data_emprestimo.desc()).all()
-    return render_template('emprestimos/historico.html', emprestimos=emprestimos)
