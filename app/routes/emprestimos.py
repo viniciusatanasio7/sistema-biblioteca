@@ -6,18 +6,15 @@ emprestimos_bp = Blueprint('emprestimos', __name__)
 
 @emprestimos_bp.route('/')
 def listar():
-    filtro = request.args.get('filtro', 'ativos')
+    filtro = request.args.get('filtro', '').strip()
     busca = request.args.get('busca', '').strip()
 
     consulta = Emprestimo.query.join(Livro)
 
-    if filtro == 'todos':
-        pass
+    if filtro == 'ativos':
+        consulta = consulta.filter(Emprestimo.data_devolucao.is_(None))
     elif filtro == 'devolvidos':
         consulta = consulta.filter(Emprestimo.data_devolucao.isnot(None))
-    else:
-        filtro = 'ativos'
-        consulta = consulta.filter(Emprestimo.data_devolucao.is_(None))
 
     if busca:
         consulta = consulta.filter(Livro.titulo.ilike(f'%{busca}%'))

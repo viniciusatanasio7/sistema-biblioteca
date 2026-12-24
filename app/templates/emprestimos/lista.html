@@ -21,6 +21,7 @@
                 class="form-select"
                 style="max-width: 200px;"
                 onchange="this.form.submit()">
+            <option value="" {% if not filtro %}selected{% endif %}>Filtrar por...</option>
             <option value="ativos" {% if filtro == 'ativos' %}selected{% endif %}>Ativos</option>
             <option value="devolvidos" {% if filtro == 'devolvidos' %}selected{% endif %}>Devolvidos</option>
             <option value="todos" {% if filtro == 'todos' %}selected{% endif %}>Todos</option>
