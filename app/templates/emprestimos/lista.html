@@ -9,28 +9,22 @@
 </div>
 
 <form method="get" class="mb-3">
-    <div class="d-flex flex-wrap align-items-center gap-2">
+    <div class="d-flex flex-wrap align-items-center gap-3">
         <input type="text"
                name="busca"
                class="form-control"
-               style="max-width: 45%;"
+               style="max-width: 320px;"
                placeholder="Buscar por nome do livro..."
                value="{{ busca }}">
 
-        <div class="btn-group" role="group">
-            <a href="{{ url_for('emprestimos.listar', filtro='ativos', busca=busca) }}"
-               class="btn btn-sm {% if filtro == 'ativos' %}btn-success{% else %}btn-outline-success{% endif %}">
-                Ativos
-            </a>
-            <a href="{{ url_for('emprestimos.listar', filtro='devolvidos', busca=busca) }}"
-               class="btn btn-sm {% if filtro == 'devolvidos' %}btn-success{% else %}btn-outline-success{% endif %}">
-                Devolvidos
-            </a>
-            <a href="{{ url_for('emprestimos.listar', filtro='todos', busca=busca) }}"
-               class="btn btn-sm {% if filtro == 'todos' %}btn-success{% else %}btn-outline-success{% endif %}">
-                Todos
-            </a>
-        </div>
+        <select name="filtro"
+                class="form-select"
+                style="max-width: 200px;"
+                onchange="this.form.submit()">
+            <option value="ativos" {% if filtro == 'ativos' %}selected{% endif %}>Ativos</option>
+            <option value="devolvidos" {% if filtro == 'devolvidos' %}selected{% endif %}>Devolvidos</option>
+            <option value="todos" {% if filtro == 'todos' %}selected{% endif %}>Todos</option>
+        </select>
     </div>
 </form>
 
