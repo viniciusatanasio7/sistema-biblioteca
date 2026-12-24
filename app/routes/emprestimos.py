@@ -7,14 +7,29 @@ emprestimos_bp = Blueprint('emprestimos', __name__)
 @emprestimos_bp.route('/')
 def listar():
     filtro = request.args.get('filtro', 'ativos')
+    busca = request.args.get('busca', '').strip()
+
+    consulta = Emprestimo.query.join(Livro)
+
     if filtro == 'todos':
-        emprestimos = Emprestimo.query.order_by(Emprestimo.data_emprestimo.desc()).all()
+        pass
     elif filtro == 'devolvidos':
-        emprestimos = Emprestimo.query.filter(Emprestimo.data_devolucao.isnot(None)).order_by(Emprestimo.data_devolucao.desc()).all()
-    else:  # ativos
-        emprestimos = Emprestimo.query.filter(Emprestimo.data_devolucao.is_(None)).order_by(Emprestimo.data_emprestimo.desc()).all()
-    
-    return render_template('emprestimos/lista.html', emprestimos=emprestimos, filtro=filtro)
+        consulta = consulta.filter(Emprestimo.data_devolucao.isnot(None))
+    else:
+        filtro = 'ativos'
+        consulta = consulta.filter(Emprestimo.data_devolucao.is_(None))
+
+    if busca:
+        consulta = consulta.filter(Livro.titulo.ilike(f'%{busca}%'))
+
+    emprestimos = consulta.order_by(Emprestimo.data_emprestimo.desc()).all()
+
+    return render_template(
+        'emprestimos/lista.html',
+        emprestimos=emprestimos,
+        filtro=filtro,
+        busca=busca,
+    )
 
 @emprestimos_bp.route('/novo', methods=['GET', 'POST'])
 def novo():
