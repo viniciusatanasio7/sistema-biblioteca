@@ -8,19 +8,17 @@
     <a href="{{ url_for('emprestimos.novo') }}" class="btn btn-success">Novo Empréstimo</a>
 </div>
 
-<form method="get" class="mb-3">
-    <div class="d-flex flex-wrap align-items-center gap-3">
+<form method="get" class="row g-2 mb-4 align-items-center">
+    <div class="col-md-4">
         <input type="text"
                name="busca"
                class="form-control"
-               style="max-width: 320px;"
                placeholder="Buscar por nome do livro..."
-               value="{{ busca }}">
-
-        <select name="filtro"
-                class="form-select"
-                style="max-width: 200px;"
-                onchange="this.form.submit()">
+               value="{{ busca or '' }}"
+               onchange="this.form.submit()">
+    </div>
+    <div class="col-md-3">
+        <select name="filtro" class="form-select" onchange="this.form.submit()">
             <option value="" {% if not filtro %}selected{% endif %}>Filtrar por...</option>
             <option value="ativos" {% if filtro == 'ativos' %}selected{% endif %}>Ativos</option>
             <option value="devolvidos" {% if filtro == 'devolvidos' %}selected{% endif %}>Devolvidos</option>
