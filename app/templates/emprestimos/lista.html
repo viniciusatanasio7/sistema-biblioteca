@@ -33,13 +33,13 @@
 <table class="table table-striped table-hover">
     <thead>
         <tr>
-            <th style="width: 13%;">Livro</th>
-            <th style="width: 13%;">Leitor</th>
-            <th style="width: 17%;">Data Empréstimo</th>
-            <th style="width: 20%;">Devolução Prevista</th>
-            <th style="width: 20%;">Data Devolução</th>
-            <th style="width: 25%;">Status</th>
-            <th style="width: 25%;">Ações</th>
+            <th style="width: 20%;">Livro</th>
+            <th style="width: 16%;">Leitor</th>
+            <th style="width: 12%;">Data Empréstimo</th>
+            <th style="width: 14%;">Devolução Prevista</th>
+            <th style="width: 12%;">Data Devolução</th>
+            <th style="width: 10%;">Status</th>
+            <th style="width: 16%;" class="text-end">Ações</th>
         </tr>
     </thead>
     <tbody>
@@ -57,7 +57,7 @@
                     <span class="badge bg-warning text-dark">Emprestado</span>
                 {% endif %}
             </td>
-            <td>
+            <td class="text-end">
                 {% if not emp.esta_devolvido %}
                 <form action="{{ url_for('emprestimos.devolver', id=emp.id) }}" method="post" class="d-inline">
                     <button type="submit" class="btn btn-sm btn-success">Devolver</button>
